@@ -989,7 +989,7 @@ window.QB_NOTES={};
     var total=0, nt=D.topics.length; D.topics.forEach(function(t){ total+=t.questions.length; });
     modal=h('div',{class:'qb-modal'});
     var dlg=h('div',{class:'qb-dlg',tabindex:'-1',role:'dialog','aria-modal':'true','aria-labelledby':uid+'-dlg','aria-describedby':uid+'-dlgd'},
-      '<h2 id="'+uid+'-dlg">Закрепите знания, полученные за первую неделю обучения</h2>'
+      '<h2 id="'+uid+'-dlg">СЛЫШ ЗАКРЕПИ ЗНАНИЯ</h2>'
       + '<div id="'+uid+'-dlgd"><p>Вас ждут '+total+' '+plural(total,'тестовое задание','тестовых заданий','тестовых заданий')+' по '+nt+' '+plural(nt,'теме','темам','темам')+'. Большая часть заданий требует понимания принципов, описанных в материалах первой недели, и не предполагает навыков программирования.</p></div>'
       + '<h3>Есть ли у вас опыт работы с кодом?</h3>'
       + '<div class="qb-dlg-a"><button type="button" data-v="yes">Да, работал с кодом</button><button type="button" data-v="no">Нет, не работал с кодом</button></div>'
