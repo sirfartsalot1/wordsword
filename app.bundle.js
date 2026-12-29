@@ -7698,7 +7698,7 @@ function TodayTab({ nav }) {
   const weak = topicStrength(app.events.filter(e => e.ts > Date.now() - 14 * DAY)).filter(s => s.accuracy < 70 && LESSON_BY_ID[s.sub])[0];
   useEffect(() => { if (!plan.start) app.setDoc("course", c => Object.assign({}, c, { plan: Object.assign({ start }, (c || {}).plan) })); }, []);
   return html`<${Screen} bare nav=${nav}>
-    <div class="home-head"><div><h1>Wordsword</h1><p>Интенсив B2 → C1 · <${SaveBadge}/></p></div>
+    <div class="home-head"><div><h1>Wordsword</h1><p>Интенсив ЖОПА<${SaveBadge}/></p></div>
       <div class="acts"><button class="ib" aria-label=${app.prefs.sound ? "Выключить звук" : "Включить звук"} onClick=${() => app.setPref("sound", !app.prefs.sound, true)}>${app.prefs.sound ? I.soundOn : I.soundOff}</button><button class="ib" aria-label="Настройки" onClick=${() => app.nav.push("settings")}>${I.gear}</button></div></div>
     ${open.length ? html`<h2 class="h2">Продолжить</h2>${open.map(s => s.attempt ? html`<${Row} key=${s.id} title=${s.attempt.title} sub=${`контрольная · заполнено ${filledCount(s.attempt)}/${s.attempt.items.length}`} onClick=${() => app.nav.push("exam", { testId: s.attempt.testId })}/>`
       : html`<${Row} key=${s.id} title=${s.resume?.title||"Тренировка: " + s.scope} sub=${`задание ${s.pos + 1} из ${s.queue.length}`} onClick=${() => app.nav.push("practice", { title: "Продолжение тренировки", key: s.scope, ids: [...new Set(s.queue)], n: s.queue.length, ...(s.resume || {}), lessonId:s.resume?.lessonId||(s.scope.startsWith("check:")?s.scope.slice(6):null) })}/>`)}` : null}
